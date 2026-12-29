@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: https: http:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>NFT metadata checker for ERC-721 and ERC-1155</title>
+<meta name="description" content="Paste NFT metadata JSON to find missing fields, bad attributes and weak image links, and preview the result. Runs in your browser.">
+<link rel="canonical" href="https://nftquide.github.io/">
+<meta property="og:title" content="NFT metadata checker for ERC-721 and ERC-1155">
+<meta property="og:description" content="Find missing fields, bad attributes and weak image links in token metadata.">
+<meta property="og:url" content="https://nftquide.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23cfcdc8'/%3E%3Crect x='5' y='4' width='22' height='17' fill='%23fff' stroke='%23111' stroke-width='3'/%3E%3Crect x='10' y='25' width='12' height='4' fill='%231c3fae'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>NFT metadata checker</h1><p>Paste the JSON for one token. Problems and a preview appear as you type.</p></header>
+<main>
+<section class="editor">
+<fieldset><legend>Token standard</legend>
+<label><input type="radio" name="std" value="721" checked> ERC-721</label>
+<label><input type="radio" name="std" value="1155"> ERC-1155</label></fieldset>
+<label for="json" class="big">Metadata JSON</label>
+<textarea id="json" spellcheck="false" autocapitalize="off" rows="20"></textarea>
+<div class="acts"><button type="button" id="ex">Load example with mistakes</button><button type="button" id="tidy">Tidy up JSON</button><button type="button" id="clear">Clear</button></div>
+</section>
+<div class="side">
+<section class="wall" aria-label="Preview">
+<div class="frame" id="frame"></div>
+<div class="label"><h2 id="pname"></h2><p id="pdesc"></p><dl id="pattr"></dl></div>
+</section>
+<section><h2 id="sum" role="status"></h2><ul id="issues"></ul></section>
+</div>
+<section class="notes">
+<h2>How it decides</h2>
+<p>ERC-721 and ERC-1155 describe the fields but make almost none of them compulsory. This checker calls something an error when apps are likely to show nothing or show it wrongly, and a warning when it works but could cause trouble. <code>attributes</code>, <code>animation_url</code>, <code>external_url</code> and <code>background_color</code> are marketplace conventions, not part of the standards, so also check the documentation of the marketplace you use.</p>
+<p>It reads only the JSON you paste. It does not look up contracts, check that files exist, or say anything about a token's worth. Read the source text: <a href="https://eips.ethereum.org/EIPS/eip-721">ERC-721</a> and <a href="https://eips.ethereum.org/EIPS/eip-1155">ERC-1155</a>.</p>
+<p>New to this? See the companion <a href="https://nftguide.github.io">NFT guide</a>.</p>
+</section>
+</main>
+<footer><p>Not affiliated with any marketplace or wallet. Not financial advice. <a href="https://github.com/nftquide/nftquide.github.io">Code on GitHub</a>, MIT license.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
