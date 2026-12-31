@@ -13,8 +13,16 @@
 <meta property="og:url" content="https://nftquide.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23cfcdc8'/%3E%3Crect x='5' y='4' width='22' height='17' fill='%23fff' stroke='%23111' stroke-width='3'/%3E%3Crect x='10' y='25' width='12' height='4' fill='%231c3fae'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js" defer></script>
 </head>
 <body>
+<!-- guide:bar -->
+<div class="gd-bar" role="navigation" aria-label="About this site">
+<p><strong>nftquide</strong> <span>Check a token’s metadata before you publish it.</span></p>
+<div><button type="button" data-goto="gd-what">What it is</button><button type="button" data-goto="gd-how">How it works</button><button type="button" data-goto="gd-examples">Examples</button><button type="button" data-goto="gd-questions">Questions</button><a href="https://github.com/nftquide/nftquide.github.io">GitHub</a></div>
+</div>
+<!-- /guide:bar -->
 <header><h1>NFT metadata checker</h1><p>Paste the JSON for one token. Problems and a preview appear as you type.</p></header>
 <main>
 <section class="editor">
@@ -39,6 +47,36 @@
 <p>New to this? See the companion <a href="https://nftguide.github.io">NFT guide</a>.</p>
 </section>
 </main>
+<!-- guide -->
+<div class="gd" role="region" aria-label="Guide">
+<div class="gd-sec" id="gd-what" tabindex="-1"><h2>What is NFT metadata?</h2><div>
+<p class="gd-lead">A token on a blockchain is mostly a number. Its name, picture and traits come from a separate JSON file that the token points to. Wallets and marketplaces read that file to decide what to show. If it has a mistake, the token can appear with no picture or no name.</p>
+<p>Paste the JSON for one token here. The page lists what is likely to break and what is merely risky, and shows a preview of the result. It is easier to fix a file now than after it is stored somewhere that can’t be changed.</p>
+<h3>Who it’s for</h3>
+<ul><li>Artists preparing a collection</li><li>Developers writing a metadata generator</li><li>Collectors asking why a token looks blank</li></ul></div></div>
+<div class="gd-sec" id="gd-how" tabindex="-1"><h2>How it works</h2>
+<ol><li><h3>Choose the standard</h3><p>ERC-721 is for one-of-a-kind tokens. ERC-1155 also covers tokens with many copies.</p></li>
+<li><h3>Paste the JSON</h3><p>Syntax mistakes such as an extra comma are explained first.</p></li>
+<li><h3>Fix errors, then warnings</h3><p>An error means apps are likely to show nothing or show it wrongly.</p></li>
+<li><h3>Check the preview</h3><p>Remote images load only when you press the button, because the host then sees your address.</p></li></ol></div>
+<div class="gd-sec" id="gd-examples" tabindex="-1"><h2>Examples</h2><div class="gd-exs">
+<div class="gd-ex"><h3>Three small mistakes</h3><p class="gd-l">You enter</p><pre tabindex="0">{ "name": "Paper boat #7",
+  "image": "http://example.com/boat.png",
+  "attributes": [{ "trait_type": "Folds",
+    "value": "12",
+    "display_type": "number" }] }</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">Warning, description: Missing.
+Warning, image: The link uses http, which is not encrypted.
+Error, attributes[0]: display_type number needs a number, without quotes.</pre></div>
+<div class="gd-ex"><h3>An IPFS link written twice</h3><p class="gd-l">You enter</p><pre tabindex="0">ipfs://ipfs/QmYwAPJz…</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">ipfs://QmYwAPJz…</pre><p>The first part already says ipfs, so the second one breaks the link in some apps.</p></div></div></div>
+<div class="gd-sec" id="gd-questions" tabindex="-1"><h2>Questions</h2><div>
+<h3>Where should I host the image?</h3>
+<p>That’s your choice. An ipfs:// link names the exact file, while a normal web link can change or go offline later.</p>
+<h3>Why do marketplaces ignore my traits?</h3>
+<p><code>attributes</code> is a marketplace habit and not part of the standard. Check the format in the documentation of the marketplace you use.</p>
+<h3>Does it check the contract?</h3>
+<p>No. It reads only the JSON you paste. For the basics, see the companion <a href="https://nftguide.github.io">NFT guide</a>.</p></div></div>
+</div>
+<!-- /guide -->
 <footer><p>Not affiliated with any marketplace or wallet. Not financial advice. <a href="https://github.com/nftquide/nftquide.github.io">Code on GitHub</a>, MIT license.</p></footer>
 <script type="module" src="app.js"></script>
 </body>
